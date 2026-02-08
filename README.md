@@ -68,7 +68,7 @@ Here is a [great article](https://example.com/article) worth reading
 
 Check this out
 
-![photo](media/msg_12346.jpg)
+[![photo](media/msg_12346.jpg)](media/msg_12346.jpg)
 
 ---
 ```

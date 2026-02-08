@@ -31,7 +31,7 @@ impl ExportedMessage {
             let ext = path.rsplit('.').next().unwrap_or("");
             let is_image = matches!(ext, "jpg" | "jpeg" | "png" | "gif" | "webp");
             if is_image {
-                md.push_str(&format!("\n![photo]({path})\n"));
+                md.push_str(&format!("\n[![photo]({path})]({path})\n"));
             } else {
                 md.push_str(&format!("\n[Attachment]({path})\n"));
             }
@@ -138,7 +138,7 @@ mod tests {
         let mut msg = make_msg("");
         msg.media_path = Some("media/msg_42.jpg".to_string());
         let md = msg.to_markdown();
-        assert!(md.contains("![photo](media/msg_42.jpg)"));
+        assert!(md.contains("[![photo](media/msg_42.jpg)](media/msg_42.jpg)"));
     }
 
     #[test]
@@ -146,7 +146,7 @@ mod tests {
         let mut msg = make_msg("");
         msg.media_path = Some("media/msg_42.png".to_string());
         let md = msg.to_markdown();
-        assert!(md.contains("![photo](media/msg_42.png)"));
+        assert!(md.contains("[![photo](media/msg_42.png)](media/msg_42.png)"));
     }
 
     #[test]
@@ -155,7 +155,7 @@ mod tests {
         msg.media_path = Some("media/msg_42.pdf".to_string());
         let md = msg.to_markdown();
         assert!(md.contains("[Attachment](media/msg_42.pdf)"));
-        assert!(!md.contains("![photo]"));
+        assert!(!md.contains("[![photo]"));
     }
 
     #[test]
@@ -183,7 +183,7 @@ mod tests {
         assert!(md.contains("**14:30** | Message ID: 42"));
         assert!(md.contains("> Forwarded from **Bob**"));
         assert!(md.contains("Look at this!"));
-        assert!(md.contains("![photo](media/msg_42.jpg)"));
+        assert!(md.contains("[![photo](media/msg_42.jpg)](media/msg_42.jpg)"));
     }
 
     #[test]
