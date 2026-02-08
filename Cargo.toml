@@ -1,0 +1,13 @@
+[package]
+name = "telegram-saved-messages-exporter"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+grammers-client = { version = "0.8", features = ["markdown"] }
+grammers-session = "0.8"
+grammers-mtsender = "0.8"
+grammers-tl-types = "0.8"
+tokio = { version = "1", features = ["full"] }
+chrono = "0.4"
+dotenvy = "0.15"

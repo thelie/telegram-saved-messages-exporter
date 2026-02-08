@@ -1,0 +1,6 @@
+/target
+/output
+*.session
+.env
+.DS_Store
+.claude
