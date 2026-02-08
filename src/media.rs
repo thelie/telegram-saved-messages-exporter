@@ -86,3 +86,44 @@ pub fn media_text_placeholder(media: &Media) -> String {
         _ => "[Unsupported media]".to_string(),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mime_to_ext_images() {
+        assert_eq!(mime_to_ext("image/jpeg"), ".jpg");
+        assert_eq!(mime_to_ext("image/png"), ".png");
+        assert_eq!(mime_to_ext("image/gif"), ".gif");
+        assert_eq!(mime_to_ext("image/webp"), ".webp");
+    }
+
+    #[test]
+    fn mime_to_ext_video() {
+        assert_eq!(mime_to_ext("video/mp4"), ".mp4");
+        assert_eq!(mime_to_ext("video/quicktime"), ".mov");
+        assert_eq!(mime_to_ext("video/webm"), ".webm");
+    }
+
+    #[test]
+    fn mime_to_ext_audio() {
+        assert_eq!(mime_to_ext("audio/mpeg"), ".mp3");
+        assert_eq!(mime_to_ext("audio/ogg"), ".ogg");
+        assert_eq!(mime_to_ext("audio/mp4"), ".m4a");
+    }
+
+    #[test]
+    fn mime_to_ext_documents() {
+        assert_eq!(mime_to_ext("application/pdf"), ".pdf");
+        assert_eq!(mime_to_ext("application/zip"), ".zip");
+        assert_eq!(mime_to_ext("application/x-tgsticker"), ".tgs");
+    }
+
+    #[test]
+    fn mime_to_ext_unknown_falls_back_to_bin() {
+        assert_eq!(mime_to_ext("application/octet-stream"), ".bin");
+        assert_eq!(mime_to_ext("text/plain"), ".bin");
+        assert_eq!(mime_to_ext(""), ".bin");
+    }
+}
