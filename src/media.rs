@@ -55,6 +55,10 @@ pub async fn download_message_media(
     let rel_path = format!("media/{filename}");
     let full_path = format!("output/{rel_path}");
 
+    if Path::new(&full_path).exists() {
+        return Ok(Some(rel_path));
+    }
+
     client.download_media(media, Path::new(&full_path)).await?;
     Ok(Some(rel_path))
 }
