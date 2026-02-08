@@ -8,6 +8,7 @@ A Rust CLI tool that exports your Telegram Saved Messages as daily markdown file
 - Exports messages as daily markdown files (`output/2024-01-15.md`)
 - Downloads photos, documents, stickers, and videos to `output/media/`
 - Handles non-downloadable media (contacts, polls, locations, dice, venues) as text placeholders
+- Preserves text formatting (links, bold, italic, code) as markdown
 - Preserves forwarded message attribution
 - Streams message-by-message to avoid Telegram rate limits — each message is fetched, its media downloaded, and its markdown written before moving to the next
 - Per-message progress output with message ID and text preview
@@ -57,7 +58,7 @@ Each day file contains messages separated by horizontal rules:
 
 **14:30** | Message ID: 12345
 
-Hello world
+Here is a [great article](https://example.com/article) worth reading
 
 ---
 
