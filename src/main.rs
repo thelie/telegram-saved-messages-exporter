@@ -92,7 +92,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         count += 1;
 
         let date = msg.date();
-        let text = msg.text().to_string();
+        let text = msg.markdown_text();
 
         let preview: String = text.chars().take(50).collect();
         let preview = preview.replace('\n', " ");
